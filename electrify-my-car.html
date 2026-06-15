@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrify My Car</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f0a;
+    --surface: #111811;
+    --surface2: #182018;
+    --border: #2a3a2a;
+    --green: #4eff7c;
+    --green2: #1fd45a;
+    --green-dim: #1a3a26;
+    --text: #e8f5e8;
+    --muted: #7a9a7a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,15,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.3rem;
+    color: var(--green);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--text); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--green); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(78,255,124,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .hero-content { text-align: center; max-width: 780px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--green-dim);
+    color: var(--green);
+    border: 1px solid rgba(78,255,124,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--green); font-style: normal; }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn {
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: #050f05;
+  }
+  .btn-primary:hover { background: #6fffaa; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .stat-item {
+    flex: 1; min-width: 160px;
+    padding: 1.8rem 2rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    color: var(--green);
+    display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 3rem;
+  }
+
+  /* TOOL TABS */
+  .tool-tabs {
+    display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap;
+  }
+  .tab {
+    padding: 0.6rem 1.4rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .tab.active, .tab:hover {
+    background: var(--green-dim);
+    border-color: rgba(78,255,124,0.4);
+    color: var(--green);
+  }
+
+  /* TOOL PANELS */
+  .tool-panel { display: none; }
+  .tool-panel.active { display: block; }
+
+  /* COST CALCULATOR */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  @media (max-width: 700px) { .calc-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+  }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--green);
+  }
+  .form-group select option { background: #1a2a1a; }
+
+  .result-box {
+    background: var(--green-dim);
+    border: 1px solid rgba(78,255,124,0.3);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+  }
+  .result-box .result-label {
+    font-size: 0.8rem;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+  .result-box .result-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--green);
+    margin: 0.3rem 0;
+  }
+  .result-box .result-sub { font-size: 0.82rem; color: var(--muted); }
+  .result-row {
+    display: flex; justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-row span:last-child { color: var(--green); font-weight: 500; }
+
+  /* CAR COMPARISON */
+  .car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .car-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .car-card:hover, .car-card.selected {
+    border-color: var(--green);
+    transform: translateY(-2px);
+  }
+  .car-card.selected { background: var(--green-dim); }
+  .car-make {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+  .car-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .car-specs { display: flex; flex-direction: column; gap: 0.5rem; }
+  .spec-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.82rem;
+  }
+  .spec-row .spec-key { color: var(--muted); }
+  .spec-row .spec-val { color: var(--text); font-weight: 500; }
+  .car-price {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+
+  /* RANGE FINDER */
+  .range-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 700px) { .range-form { grid-template-columns: 1fr; } }
+
+  .charger-map {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+  .charger-list { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+  .charger-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .charger-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+  .charger-dot.busy { background: #ff6b4a; }
+  .charger-dot.med { background: #ffd84a; }
+  .charger-info { flex: 1; }
+  .charger-name { font-size: 0.9rem; font-weight: 500; }
+  .charger-detail { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+  .charger-dist { font-size: 0.82rem; color: var(--green); font-weight: 500; }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .compare-table th {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    background: var(--surface2);
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .compare-table tr:hover td { background: var(--surface2); }
+  .compare-table .green { color: var(--green); font-weight: 600; }
+  .compare-table .red { color: #ff6b4a; }
+
+  /* SAVINGS SECTION */
+  .savings-visual {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .savings-card {
+    flex: 1;
+    min-width: 200px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    text-align: center;
+  }
+  .savings-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .savings-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .savings-desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap { margin: 0.5rem 0; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.8rem; color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+    transition: width 0.8s ease;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .full-width-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .full-width-section section { padding: 5rem 3rem; }
+
+  /* RANGE SLIDER */
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 999px;
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--green);
+    cursor: pointer;
+  }
+  .slider-val {
+    text-align: right;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-top: 0.3rem;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag-green { background: var(--green-dim); color: var(--green); }
+  .tag-red { background: rgba(255,107,74,0.15); color: #ff6b4a; }
+  .tag-yellow { background: rgba(255,216,74,0.15); color: #ffd84a; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Electrify<span>MyCar</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('calculator')" id="nav-calculator">Cost Calculator</a></li>
+    <li><a onclick="showPage('compare')" id="nav-compare">Compare Cars</a></li>
+    <li><a onclick="showPage('chargers')" id="nav-chargers">Charging Points</a></li>
+    <li><a onclick="showPage('savings')" id="nav-savings">Savings</a></li>
+  </ul>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">⚡ The UK's EV Guidance Platform</div>
+      <h1>Make the switch to <em>electric</em> with confidence</h1>
+      <p>Compare charging costs, explore EV models, find nearby charging points, and calculate your real-world savings — all in one place.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="showPage('calculator')">Calculate My Costs</button>
+        <button class="btn btn-secondary" onclick="showPage('compare')">Browse EV Models</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">£1,200</span>
+      <div class="stat-label">Average annual fuel saving</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">60,000+</span>
+      <div class="stat-label">UK public charging points</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">400mi</span>
+      <div class="stat-label">Max range on latest EVs</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">0%</span>
+      <div class="stat-label">Road tax on zero-emission EVs</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-label">What we offer</div>
+    <div class="section-title">Everything you need to go electric</div>
+    <div class="section-sub">From cost breakdowns to real-time charger locations, we give you the complete picture before you commit.</div>
+
+    <div class="car-grid">
+      <div class="card" style="cursor:pointer" onclick="showPage('calculator')">
+        <div style="font-size:2rem;margin-bottom:1rem">⚡</div>
+        <h3>Cost Calculator</h3>
+        <p style="color:var(--muted);font-size:0.88rem;line-height:1.6">Enter your daily mileage and energy tariff to see exactly how much you'd pay to charge vs. filling up with petrol.</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPage('compare')">
+        <div style="font-size:2rem;margin-bottom:1rem">🚗</div>
+        <h3>Car Comparison</h3>
+        <p style="color:var(--muted);font-size:0.88rem;line-height:1.6">Browse and compare the most popular EVs available in the UK — range, price, charging speed, and real-world efficiency.</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPage('chargers')">
+        <div style="font-size:2rem;margin-bottom:1rem">📍</div>
+        <h3>Charging Points</h3>
+        <p style="color:var(--muted);font-size:0.88rem;line-height:1.6">See nearby charging stations, availability status, and charging speeds so you're never left stranded.</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPage('savings')">
+        <div style="font-size:2rem;margin-bottom:1rem">💰</div>
+        <h3>Savings Dashboard</h3>
+        <p style="color:var(--muted);font-size:0.88rem;line-height:1.6">See your projected savings over 1, 3, and 5 years including fuel, tax, and maintenance cost differences.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COST CALCULATOR PAGE -->
+<div id="page-calculator" class="page">
+  <section style="padding-top:8rem">
+    <div class="section-label">Tool 1</div>
+    <div class="section-title">Charging Cost Calculator</div>
+    <div class="section-sub">Compare what you'd pay to power an EV vs. a petrol car based on your actual driving habits.</div>
+
+    <div class="calc-grid">
+      <div class="card">
+        <h3>Your Driving Profile</h3>
+        <div class="form-group">
+          <label>Daily mileage (miles)</label>
+          <input type="number" id="daily-miles" value="30" min="1" max="500" oninput="calcCosts()">
+        </div>
+        <div class="form-group">
+          <label>Home electricity tariff (p/kWh)</label>
+          <input type="number" id="elec-rate" value="24" min="1" max="100" step="0.1" oninput="calcCosts()">
+        </div>
+        <div class="form-group">
+          <label>Petrol price (p/litre)</label>
+          <input type="number" id="petrol-price" value="148" min="50" max="300" oninput="calcCosts()">
+        </div>
+        <div class="form-group">
+          <label>Current car MPG</label>
+          <input type="number" id="car-mpg" value="40" min="10" max="100" oninput="calcCosts()">
+        </div>
+        <div class="form-group">
+          <label>EV efficiency (miles/kWh)</label>
+          <select id="ev-eff" onchange="calcCosts()">
+            <option value="4">4.0 mi/kWh — Efficient (e.g. Tesla Model 3)</option>
+            <option value="3.5" selected>3.5 mi/kWh — Average</option>
+            <option value="3">3.0 mi/kWh — Larger SUV (e.g. BMW iX)</option>
+            <option value="2.5">2.5 mi/kWh — Performance EV</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>% charged at home vs public (% home)</label>
+          <input type="range" id="home-pct" min="0" max="100" value="80" oninput="updateSlider('home-pct','home-pct-val');calcCosts()">
+          <div class="slider-val" id="home-pct-val">80%</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="result-box" style="margin-bottom:1.5rem">
+          <div class="result-label">Monthly EV cost</div>
+          <div class="result-value" id="ev-monthly">—</div>
+          <div class="result-sub" id="ev-monthly-sub"></div>
+        </div>
+
+        <div class="card">
+          <h3>Cost Breakdown</h3>
+          <div id="cost-breakdown">
+            <div class="result-row"><span>Daily petrol cost</span><span id="r-petrol-day">—</span></div>
+            <div class="result-row"><span>Daily EV cost</span><span id="r-ev-day">—</span></div>
+            <div class="result-row"><span>Monthly petrol</span><span id="r-petrol-mo">—</span></div>
+            <div class="result-row"><span>Monthly EV</span><span id="r-ev-mo">—</span></div>
+            <div class="result-row"><span>Annual petrol</span><span id="r-petrol-yr">—</span></div>
+            <div class="result-row"><span>Annual EV</span><span id="r-ev-yr">—</span></div>
+            <div class="result-row" style="font-weight:600"><span>Annual saving</span><span id="r-saving" style="color:var(--green)">—</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem">
+          <h3>Charging Breakdown</h3>
+          <div id="charge-breakdown">
+            <div class="result-row"><span>Home charging cost/day</span><span id="r-home-day">—</span></div>
+            <div class="result-row"><span>Public charging cost/day</span><span id="r-pub-day">—</span></div>
+            <div class="result-row"><span>Public rate assumed</span><span>45p/kWh</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COMPARE CARS PAGE -->
+<div id="page-compare" class="page">
+  <section style="padding-top:8rem">
+    <div class="section-label">Tool 2</div>
+    <div class="section-title">Compare Electric Vehicles</div>
+    <div class="section-sub">Browse the most popular EVs available in the UK. Click any car to see the full spec breakdown.</div>
+
+    <div class="car-grid" id="car-grid">
+      <!-- populated by JS -->
+    </div>
+
+    <div id="car-detail" style="display:none;margin-top:3rem">
+      <div class="card">
+        <h3 id="detail-name">—</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-top:1rem" id="detail-grid"></div>
+        <div style="margin-top:1.5rem">
+          <div class="section-label" style="margin-bottom:0.8rem">Suitability Ratings</div>
+          <div id="detail-bars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CHARGERS PAGE -->
+<div id="page-chargers" class="page">
+  <section style="padding-top:8rem">
+    <div class="section-label">Tool 3</div>
+    <div class="section-title">Find Charging Points</div>
+    <div class="section-sub">Enter your postcode to see nearby public charging stations, their speed, and live availability.</div>
+
+    <div class="calc-grid">
+      <div class="card">
+        <h3>Search Chargers</h3>
+        <div class="form-group">
+          <label>Your postcode</label>
+          <input type="text" id="postcode" placeholder="e.g. N13 4AA" style="text-transform:uppercase">
+        </div>
+        <div class="form-group">
+          <label>Search radius</label>
+          <select id="radius">
+            <option value="1">Within 1 mile</option>
+            <option value="3" selected>Within 3 miles</option>
+            <option value="5">Within 5 miles</option>
+            <option value="10">Within 10 miles</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Minimum charge speed</label>
+          <select id="min-speed">
+            <option value="any">Any speed</option>
+            <option value="fast">Fast (7–22kW)</option>
+            <option value="rapid">Rapid (50kW+)</option>
+            <option value="ultra">Ultra-rapid (150kW+)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="findChargers()" style="width:100%;margin-top:0.5rem">Search</button>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:1rem">
+          <h3>Network Summary</h3>
+          <div class="result-row"><span>Total UK charge points</span><span style="color:var(--green)">60,000+</span></div>
+          <div class="result-row"><span>Rapid chargers (50kW+)</span><span style="color:var(--green)">18,000+</span></div>
+          <div class="result-row"><span>Ultra-rapid (150kW+)</span><span style="color:var(--green)">4,500+</span></div>
+          <div class="result-row"><span>Major networks</span><span style="color:var(--green)">Pod Point, BP Pulse, Osprey</span></div>
+        </div>
+        <div class="card">
+          <h3>Charging Speed Guide</h3>
+          <div class="result-row"><span>Slow (3kW)</span><span>~8–12 hrs (overnight)</span></div>
+          <div class="result-row"><span>Fast (7–22kW)</span><span>~3–6 hrs</span></div>
+          <div class="result-row"><span>Rapid (50kW)</span><span>~1 hr (80%)</span></div>
+          <div class="result-row"><span>Ultra-rapid (150kW+)</span><span>~20–30 mins (80%)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="charger-map" id="charger-results" style="display:none">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.5rem">Nearby Charging Stations</h3>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem" id="charger-count"></p>
+      <div class="charger-list" id="charger-list"></div>
+    </div>
+  </section>
+</div>
+
+<!-- SAVINGS PAGE -->
+<div id="page-savings" class="page">
+  <section style="padding-top:8rem">
+    <div class="section-label">Tool 4</div>
+    <div class="section-title">Your EV Savings Dashboard</div>
+    <div class="section-sub">See the full financial picture — not just fuel, but tax, insurance, and maintenance too.</div>
+
+    <div class="calc-grid">
+      <div class="card">
+        <h3>Your Current Car</h3>
+        <div class="form-group">
+          <label>Annual mileage</label>
+          <input type="number" id="s-miles" value="10000" oninput="calcSavings()">
+        </div>
+        <div class="form-group">
+          <label>Fuel type</label>
+          <select id="s-fuel" onchange="calcSavings()">
+            <option value="petrol">Petrol</option>
+            <option value="diesel">Diesel</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Current car MPG</label>
+          <input type="number" id="s-mpg" value="40" oninput="calcSavings()">
+        </div>
+        <div class="form-group">
+          <label>Annual road tax (£)</label>
+          <input type="number" id="s-tax" value="180" oninput="calcSavings()">
+        </div>
+        <div class="form-group">
+          <label>Annual servicing cost (£)</label>
+          <input type="number" id="s-service" value="350" oninput="calcSavings()">
+        </div>
+      </div>
+
+      <div>
+        <div class="savings-visual" id="savings-visual"></div>
+        <div class="card" style="margin-top:1.5rem">
+          <h3>5-Year Projection</h3>
+          <table class="compare-table" style="margin-top:0.5rem">
+            <thead>
+              <tr><th>Year</th><th>Petrol Total</th><th>EV Total</th><th>Saving</th></tr>
+            </thead>
+            <tbody id="savings-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:2rem">
+      <h3>Petrol vs EV: Full Cost Comparison</h3>
+      <table class="compare-table" style="margin-top:1rem" id="full-compare-table">
+        <thead>
+          <tr><th>Category</th><th>Petrol Car</th><th>Electric Car</th><th>EV Advantage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fuel/Charging (annual)</td><td id="fc-petrol">—</td><td id="fc-ev">—</td><td class="green">Lower running cost</td></tr>
+          <tr><td>Road Tax</td><td id="fc-tax-p">From £180/yr</td><td class="green">£0 (zero emission)</td><td class="green">Full saving</td></tr>
+          <tr><td>Servicing</td><td>£300–500/yr</td><td class="green">~£150–250/yr</td><td class="green">Fewer moving parts</td></tr>
+          <tr><td>MOT</td><td>Required annually (3yrs+)</td><td>Required annually (3yrs+)</td><td>Same</td></tr>
+          <tr><td>Congestion Charge (London)</td><td class="red">£15/day</td><td class="green">£0 (ULEZ exempt)</td><td class="green">Full saving if applicable</td></tr>
+          <tr><td>Home charger install</td><td>N/A</td><td>~£800 one-off (grant available)</td><td>One-time cost</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>ElectrifyMyCar &copy; 2026 — University of Hertfordshire | 4COM2006 Team Software Project</p>
+  <p style="margin-top:0.4rem">Data sources: Zap-Map, OZEV, National Grid ESO, DVLA</p>
+</footer>
+
+<script>
+// ======= NAVIGATION =======
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ======= SLIDER =======
+function updateSlider(id, valId) {
+  document.getElementById(valId).textContent = document.getElementById(id).value + '%';
+}
+
+// ======= COST CALCULATOR =======
+function calcCosts() {
+  const miles = parseFloat(document.getElementById('daily-miles').value) || 0;
+  const elecRate = parseFloat(document.getElementById('elec-rate').value) || 24;
+  const petrolP = parseFloat(document.getElementById('petrol-price').value) || 148;
+  const mpg = parseFloat(document.getElementById('car-mpg').value) || 40;
+  const evEff = parseFloat(document.getElementById('ev-eff').value) || 3.5;
+  const homePct = parseFloat(document.getElementById('home-pct').value) / 100;
+  const pubRate = 45; // p/kWh
+
+  // Petrol
+  const litresPerMile = 1 / (mpg * 0.219969);
+  const petrolDayCost = miles * litresPerMile * (petrolP / 100);
+  const petrolMo = petrolDayCost * 30.44;
+  const petrolYr = petrolDayCost * 365;
+
+  // EV
+  const kwhPerMile = 1 / evEff;
+  const homeRateDecimal = elecRate / 100;
+  const pubRateDecimal = pubRate / 100;
+  const evDayCostHome = miles * kwhPerMile * homeRateDecimal * homePct;
+  const evDayCostPub = miles * kwhPerMile * pubRateDecimal * (1 - homePct);
+  const evDayTotal = evDayCostHome + evDayCostPub;
+  const evMo = evDayTotal * 30.44;
+  const evYr = evDayTotal * 365;
+
+  const saving = petrolYr - evYr;
+
+  const fmt = v => '£' + v.toFixed(2);
+  document.getElementById('ev-monthly').textContent = fmt(evMo);
+  document.getElementById('ev-monthly-sub').textContent = `vs £${petrolMo.toFixed(2)}/mo on petrol — saving £${(petrolMo - evMo).toFixed(2)}/mo`;
+  document.getElementById('r-petrol-day').textContent = fmt(petrolDayCost);
+  document.getElementById('r-ev-day').textContent = fmt(evDayTotal);
+  document.getElementById('r-petrol-mo').textContent = fmt(petrolMo);
+  document.getElementById('r-ev-mo').textContent = fmt(evMo);
+  document.getElementById('r-petrol-yr').textContent = fmt(petrolYr);
+  document.getElementById('r-ev-yr').textContent = fmt(evYr);
+  document.getElementById('r-saving').textContent = fmt(saving);
+  document.getElementById('r-home-day').textContent = fmt(evDayCostHome);
+  document.getElementById('r-pub-day').textContent = fmt(evDayCostPub);
+}
+
+// ======= CAR DATA =======
+const cars = [
+  { make:'Tesla', name:'Model 3 Long Range', range: 358, price: 42990, charge: 250, eff: 4.1, seats: 5, type:'Saloon', tag:'Best Value', city:90, family:70, long:95, eco:88 },
+  { make:'Volkswagen', name:'ID.4 Pro', range: 322, price: 44215, charge: 135, eff: 3.7, seats: 5, type:'SUV', tag:'Family Pick', city:75, family:92, long:80, eco:82 },
+  { make:'BMW', name:'i4 eDrive40', range: 318, price: 53900, charge: 205, eff: 3.9, seats: 5, type:'Gran Coupé', tag:'Premium', city:85, family:78, long:88, eco:80 },
+  { make:'Hyundai', name:'IONIQ 6 Standard', range: 338, price: 37450, charge: 220, eff: 4.4, seats: 5, type:'Saloon', tag:'Most Efficient', city:88, family:68, long:90, eco:95 },
+  { make:'Kia', name:'EV6 GT-Line', range: 316, price: 45995, charge: 240, eff: 3.8, seats: 5, type:'Crossover', tag:'', city:82, family:85, long:82, eco:83 },
+  { make:'Polestar', name:'2 Long Range', range: 335, price: 49900, charge: 205, eff: 3.9, seats: 5, type:'Fastback', tag:'', city:80, family:72, long:87, eco:84 },
+  { make:'Nissan', name:'Leaf e+ 62kWh', range: 239, price: 33995, charge: 99, eff: 3.5, seats: 5, type:'Hatchback', tag:'Budget', city:88, family:70, long:65, eco:76 },
+  { make:'Audi', name:'Q4 e-tron 40', range: 316, price: 48845, charge: 135, eff: 3.6, seats: 5, type:'SUV', tag:'', city:78, family:88, long:80, eco:79 },
+];
+
+let selectedCar = null;
+
+function renderCars() {
+  const grid = document.getElementById('car-grid');
+  grid.innerHTML = cars.map((c, i) => `
+    <div class="car-card ${selectedCar===i?'selected':''}" onclick="selectCar(${i})">
+      ${c.tag ? `<div style="margin-bottom:0.8rem"><span class="tag tag-green">${c.tag}</span></div>` : ''}
+      <div class="car-make">${c.make}</div>
+      <div class="car-name">${c.name}</div>
+      <div class="car-specs">
+        <div class="spec-row"><span class="spec-key">Real range</span><span class="spec-val">${c.range} mi</span></div>
+        <div class="spec-row"><span class="spec-key">Max charge</span><span class="spec-val">${c.charge} kW</span></div>
+        <div class="spec-row"><span class="spec-key">Efficiency</span><span class="spec-val">${c.eff} mi/kWh</span></div>
+        <div class="spec-row"><span class="spec-key">Body</span><span class="spec-val">${c.type}</span></div>
+      </div>
+      <div class="car-price">£${c.price.toLocaleString()}</div>
+    </div>
+  `).join('');
+}
+
+function selectCar(i) {
+  selectedCar = i;
+  renderCars();
+  const c = cars[i];
+  const detail = document.getElementById('car-detail');
+  detail.style.display = 'block';
+  document.getElementById('detail-name').textContent = `${c.make} ${c.name} — Full Specification`;
+  
+  document.getElementById('detail-grid').innerHTML = `
+    <div>
+      <div class="result-row"><span style="color:var(--muted)">Price</span><span>£${c.price.toLocaleString()}</span></div>
+      <div class="result-row"><span style="color:var(--muted)">Body type</span><span>${c.type}</span></div>
+      <div class="result-row"><span style="color:var(--muted)">Seats</span><span>${c.seats}</span></div>
+    </div>
+    <div>
+      <div class="result-row"><span style="color:var(--muted)">Real-world range</span><span>${c.range} mi</span></div>
+      <div class="result-row"><span style="color:var(--muted)">Efficiency</span><span>${c.eff} mi/kWh</span></div>
+      <div class="result-row"><span style="color:var(--muted)">Max charge speed</span><span>${c.charge} kW</span></div>
+    </div>
+    <div>
+      <div class="result-row"><span style="color:var(--muted)">Annual fuel est.</span><span>£${Math.round(10000/c.eff*0.24).toLocaleString()}</span></div>
+      <div class="result-row"><span style="color:var(--muted)">Road tax</span><span style="color:var(--green)">£0</span></div>
+      <div class="result-row"><span style="color:var(--muted)">0-60 mph est.</span><span>~${(6.5 - (c.charge/250)*2).toFixed(1)}s</span></div>
+    </div>
+  `;
+
+  const bars = [
+    { label: 'City driving', val: c.city },
+    { label: 'Family use', val: c.family },
+    { label: 'Long distance', val: c.long },
+    { label: 'Eco score', val: c.eco },
+  ];
+  document.getElementById('detail-bars').innerHTML = bars.map(b => `
+    <div class="progress-bar-wrap">
+      <div class="progress-label"><span>${b.label}</span><span>${b.val}/100</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${b.val}%"></div></div>
+    </div>
+  `).join('');
+
+  detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ======= CHARGERS =======
+const chargerData = [
+  { name: 'Pod Point — Sainsbury\'s', detail: 'Fast 7kW AC × 4 points', dist: '0.3 mi', status: 'available' },
+  { name: 'BP Pulse — Enfield Retail Park', detail: 'Rapid 50kW DC × 2 points', dist: '0.8 mi', status: 'available' },
+  { name: 'Osprey — Arnos Grove', detail: 'Ultra-rapid 150kW × 3 points', dist: '1.2 mi', status: 'busy' },
+  { name: 'Volkswagen We Charge', detail: 'Fast 22kW AC × 6 points', dist: '1.6 mi', status: 'available' },
+  { name: 'Ubitricity — On-Street', detail: 'Slow 3.7kW × 8 lamp posts', dist: '0.1 mi', status: 'available' },
+  { name: 'Tesla Supercharger — Brent Cross', detail: 'Ultra-rapid 250kW × 12 stalls', dist: '4.1 mi', status: 'med' },
+  { name: 'GeniePoint — Car Park', detail: 'Fast 7kW × 3 points', dist: '0.5 mi', status: 'busy' },
+];
+
+function findChargers() {
+  const postcode = document.getElementById('postcode').value.trim();
+  if (!postcode) { alert('Please enter a postcode'); return; }
+
+  const list = document.getElementById('charger-list');
+  const results = document.getElementById('charger-results');
+
+  list.innerHTML = chargerData.map(c => `
+    <div class="charger-item">
+      <div class="charger-dot ${c.status === 'busy' ? 'busy' : c.status === 'med' ? 'med' : ''}"></div>
+      <div class="charger-info">
+        <div class="charger-name">${c.name}</div>
+        <div class="charger-detail">${c.detail} · ${c.status === 'available' ? '<span style="color:var(--green)">Available</span>' : c.status === 'busy' ? '<span style="color:#ff6b4a">In Use</span>' : '<span style="color:#ffd84a">1 of 3 free</span>'}</div>
+      </div>
+      <div class="charger-dist">${c.dist}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('charger-count').textContent = `${chargerData.length} stations found near ${postcode.toUpperCase()}`;
+  results.style.display = 'block';
+  results.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ======= SAVINGS =======
+function calcSavings() {
+  const miles = parseFloat(document.getElementById('s-miles').value) || 10000;
+  const fuel = document.getElementById('s-fuel').value;
+  const mpg = parseFloat(document.getElementById('s-mpg').value) || 40;
+  const tax = parseFloat(document.getElementById('s-tax').value) || 180;
+  const service = parseFloat(document.getElementById('s-service').value) || 350;
+
+  const fuelPpl = fuel === 'petrol' ? 1.48 : 1.55;
+  const litresPerMile = 1 / (mpg * 0.219969);
+  const fuelYr = miles * litresPerMile * fuelPpl;
+  const evFuelYr = (miles / 3.5) * 0.24;
+  const evService = 200;
+  const evTax = 0;
+
+  const petrolTotal = fuelYr + tax + service;
+  const evTotal = evFuelYr + evTax + evService;
+  const annualSaving = petrolTotal - evTotal;
+
+  document.getElementById('fc-petrol').textContent = '£' + fuelYr.toFixed(0);
+  document.getElementById('fc-ev').textContent = '£' + evFuelYr.toFixed(0);
+
+  const vis = document.getElementById('savings-visual');
+  vis.innerHTML = [
+    { icon: '⛽', label: 'Annual fuel saving', val: '£' + (fuelYr - evFuelYr).toFixed(0) },
+    { icon: '🏷️', label: 'Road tax saving', val: '£' + tax.toFixed(0) },
+    { icon: '🔧', label: 'Servicing saving', val: '£' + (service - evService).toFixed(0) },
+    { icon: '📅', label: 'Total annual saving', val: '£' + annualSaving.toFixed(0) },
+  ].map(s => `
+    <div class="savings-card">
+      <div class="savings-icon">${s.icon}</div>
+      <div class="savings-amount">${s.val}</div>
+      <div class="savings-desc">${s.label}</div>
+    </div>
+  `).join('');
+
+  const tbody = document.getElementById('savings-table');
+  tbody.innerHTML = '';
+  let pCum = 0, eCum = 0;
+  for (let y = 1; y <= 5; y++) {
+    pCum += petrolTotal;
+    eCum += evTotal;
+    const diff = pCum - eCum;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>Year ${y}</td>
+      <td>£${pCum.toLocaleString(undefined,{maximumFractionDigits:0})}</td>
+      <td>£${eCum.toLocaleString(undefined,{maximumFractionDigits:0})}</td>
+      <td class="green">+£${diff.toLocaleString(undefined,{maximumFractionDigits:0})}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+}
+
+// ======= INIT =======
+calcCosts();
+renderCars();
+calcSavings();
+</script>
+</body>
+</html>
